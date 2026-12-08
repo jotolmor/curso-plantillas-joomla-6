@@ -11,6 +11,7 @@
     --linea: #c9d1cb;
     --crear: #2747b8;
     --modificar: #8f5c0e;
+    --php: #6b3fa0;
     --acento: var(--tinta);
 
     --f-titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -23,6 +24,7 @@
 
 body.curso-crear { --acento: var(--crear); }
 body.curso-modificar { --acento: var(--modificar); }
+body.curso-php { --acento: var(--php); }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -232,6 +234,7 @@ a.externo::after {
 
 .boton--crear { background: var(--crear); }
 .boton--modificar { background: var(--modificar); }
+.boton--php { background: var(--php); }
 .boton:hover { filter: brightness(1.12); }
 
 .maqueta__cuerpo {
@@ -254,6 +257,7 @@ a.externo::after {
 
 .curso.curso-crear { --acento-curso: var(--crear); }
 .curso.curso-modificar { --acento-curso: var(--modificar); }
+.curso.curso-php { --acento-curso: var(--php); }
 
 .curso h2 {
     margin: 0 0 .5rem;

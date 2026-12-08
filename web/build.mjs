@@ -1,7 +1,7 @@
 // Genera la web del curso en _site/ a partir de las lecciones en Markdown.
 // Uso: npm install && npm run build
 //
-// - Cada .md de curso-1-* y curso-2-* se convierte en una página HTML.
+// - Cada .md de las carpetas de COURSES (curso-1-*, curso-2-*, curso-3-*) se convierte en una página HTML.
 // - Los enlaces entre lecciones (.md) pasan a .html.
 // - Los enlaces a codigo/ apuntan al repositorio de GitHub.
 // - Las plantillas de codigo/ se empaquetan como ZIP instalables en _site/descargas/.
@@ -33,6 +33,13 @@ const COURSES = [
         title: 'Modificar cualquier plantilla',
         short: 'Curso 2 · Modificar',
         intro: 'Cambia Cassiopeia o una plantilla de terceros sin perder nada al actualizar: opciones, módulos, user.css, plantillas hijas y overrides de módulos, componentes y layouts.',
+    },
+    {
+        dir: 'curso-3-php-para-plantillas',
+        key: 'php',
+        title: 'PHP para plantillas',
+        short: 'Curso 3 · PHP',
+        intro: 'Entiende cada línea de PHP de una plantilla y escribe la tuya: sintaxis en HTML, arrays, funciones, objetos de Joomla, contexto de la página, seguridad, assets desde PHP y datos en los overrides. Con scripts para practicar en la consola.',
     },
 ];
 
@@ -121,7 +128,7 @@ function makeMarked(srcPath, toc) {
             },
             code({ text, lang }) {
                 const language = (lang || '').trim().split(/\s+/)[0];
-                const map = { powershell: 'powershell', php: 'php', xml: 'xml', json: 'json', css: 'css', ini: 'ini', markdown: 'markdown' };
+                const map = { powershell: 'powershell', php: 'php', xml: 'xml', html: 'xml', json: 'json', css: 'css', js: 'javascript', ini: 'ini', markdown: 'markdown' };
                 let body;
                 if (map[language] && hljs.getLanguage(map[language])) {
                     body = hljs.highlight(text, { language: map[language] }).value;
@@ -173,6 +180,7 @@ function siteHeader(up, current = '') {
     <nav class="barra__nav" aria-label="Cursos">
         ${link('curso-1-crear-plantilla/00-preparar-el-entorno.html', 'Crear', 'crear')}
         ${link('curso-2-modificar-plantilla/01-mapa-de-opciones.html', 'Modificar', 'modificar')}
+        ${link('curso-3-php-para-plantillas/00-preparar-php.html', 'PHP', 'php')}
         ${link('index.html#descargas', 'Descargas', 'descargas')}
         <a href="${REPO_URL}" rel="noopener" class="externo">GitHub</a>
     </nav>
@@ -191,7 +199,9 @@ function lessonPage(lesson) {
     const up = '../';
     const c = lesson.course;
     const nav = c.lessons.map((l) => `<li><a href="${l.file.replace(/\.md$/, '.html')}"${l === lesson ? ' aria-current="page"' : ''}><span class="indice__num">${l.num}</span><span>${l.titleHtml}</span></a></li>`).join('\n');
-    const other = COURSES.find((x) => x !== c);
+    const others = COURSES.filter((x) => x !== c)
+        .map((o) => `<p class="indice__otro"><a href="${up}${o.lessons[0].outPath}">Ir a ${esc(o.short)}</a></p>`)
+        .join('\n            ');
 
     const pager = (l, rel, label) => l
         ? `<a class="paso paso--${rel}" href="${up}${l.outPath}"><span class="paso__etiqueta">${label}</span><span class="paso__titulo">${l.titleHtml}</span></a>`
@@ -208,7 +218,7 @@ function lessonPage(lesson) {
         <div id="indice-lista" class="indice__cuerpo">
             <p class="indice__curso">${esc(c.short)}</p>
             <ol class="indice__lista">${nav}</ol>
-            <p class="indice__otro"><a href="${up}${other.lessons[0].outPath}">Ir a ${esc(other.short)}</a></p>
+            ${others}
         </div>
     </aside>
     <main id="contenido" class="leccion__texto">
@@ -258,10 +268,11 @@ function homePage() {
     ${pos('menu', 'pos--menu', siteHeader('./'))}
     ${pos('banner', 'pos--banner', `
         <h1 class="titular">Plantillas Joomla&nbsp;6, desde cero y a medida</h1>
-        <p class="entradilla">Dos cursos prácticos en español. En el primero escribes tu propia plantilla línea a línea. En el segundo aprendes a cambiar cualquier plantilla sin perder nada cuando Joomla se actualiza.</p>
+        <p class="entradilla">Tres cursos prácticos en español. En el primero escribes tu propia plantilla línea a línea. En el segundo aprendes a cambiar cualquier plantilla sin perder nada cuando Joomla se actualiza. En el tercero entiendes y escribes el PHP que hay detrás.</p>
         <p class="acciones">
             <a class="boton boton--crear" href="${COURSES[0].lessons[0].outPath}">Empezar el curso 1</a>
             <a class="boton boton--modificar" href="${COURSES[1].lessons[0].outPath}">Ir al curso 2</a>
+            <a class="boton boton--php" href="${COURSES[2].lessons[0].outPath}">Ir al curso 3</a>
         </p>`)}
     <div class="maqueta__cuerpo">
         ${pos('main', 'pos--main', COURSES.map((c) => `
@@ -285,7 +296,7 @@ function homePage() {
                 <ul>
                     <li>Joomla 6 en local (XAMPP o Laragon)</li>
                     <li>Un editor de código</li>
-                    <li>HTML y CSS básicos; el PHP se explica sobre la marcha</li>
+                    <li>HTML y CSS básicos; el PHP lo explica a fondo el curso 3</li>
                 </ul>
             </div>`)}
     </div>
@@ -293,8 +304,8 @@ function homePage() {
 </div>`;
 
     return layout({
-        title: 'Plantillas Joomla 6 · Curso para crear y modificar plantillas',
-        description: 'Curso práctico en español para crear plantillas de Joomla 6 desde cero y modificar cualquier plantilla con plantillas hijas y overrides.',
+        title: 'Plantillas Joomla 6 · Cursos para crear y modificar plantillas',
+        description: 'Cursos prácticos en español para crear plantillas de Joomla 6 desde cero, modificar cualquier plantilla con plantillas hijas y overrides, y dominar el PHP de las plantillas.',
         depth: 0,
         body,
         bodyClass: 'pagina-inicio',

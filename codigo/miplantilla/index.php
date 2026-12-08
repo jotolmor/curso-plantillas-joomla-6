@@ -18,6 +18,9 @@ use Joomla\CMS\Uri\Uri;
 
 /** @var \Joomla\CMS\Document\HtmlDocument $this */
 
+// Funciones propias de la plantilla (curso 3, lección 10).
+require_once __DIR__ . '/utilidades.php';
+
 $app   = Factory::getApplication();
 $input = $app->getInput();
 $wa    = $this->getWebAssetManager();
@@ -53,6 +56,14 @@ $itemid    = $input->getCmd('Itemid', '');
 $menu      = $app->getMenu()->getActive();
 $pageclass = $menu !== null ? (string) $menu->getParams()->get('pageclass_sfx', '') : '';
 
+// ¿Portada? No basta con que el menú activo sea el de inicio: si abres otro artículo
+// sin elemento de menú propio, Joomla deja activo el de inicio. Comparamos además
+// la vista y el id de la página con los que guarda ese elemento de menú.
+$esPortada = $menu !== null
+    && (int) $menu->home === 1
+    && $view === ($menu->query['view'] ?? '')
+    && $input->getInt('id') === (int) ($menu->query['id'] ?? 0);
+
 $bodyClasses = implode(' ', array_filter([
     'site',
     $option,
@@ -60,6 +71,7 @@ $bodyClasses = implode(' ', array_filter([
     $layout ? 'layout-' . $layout : '',
     $itemid ? 'itemid-' . $itemid : '',
     $pageclass,
+    $esPortada ? 'es-portada' : '',
 ]));
 
 // --- 3. Columnas: contamos módulos para decidir el diseño (mobile-first, ver template.css) ---
@@ -82,7 +94,7 @@ $rejilla = function (string $position): int {
 $wa->usePreset('template.miplantilla');
 
 // Pasamos el color elegido en el panel a una variable CSS.
-if (preg_match('/^#[0-9a-fA-F]{3,8}$/', $primaryColor)) {
+if (MiplantillaUtilidades::esColorHex($primaryColor)) {
     $wa->addInlineStyle(':root { --mp-color-primario: ' . $primaryColor . '; }');
 }
 

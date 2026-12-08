@@ -1,6 +1,6 @@
 # Curso de plantillas Joomla 6
 
-Dos cursos prácticos para aprender a **crear una plantilla desde cero** y a **modificar cualquier plantilla** sin perder los cambios al actualizar. Cada lección combina el camino del panel (sin código) con el camino del código.
+Tres cursos prácticos para aprender a **crear una plantilla desde cero**, a **modificar cualquier plantilla** sin perder los cambios al actualizar y a **entender y escribir el PHP** de plantillas y overrides. Cada lección combina el camino del panel (sin código) con el camino del código.
 
 🌐 **Léelo como web:** https://jotolmor.github.io/curso-plantillas-joomla-6/
 
@@ -43,12 +43,29 @@ npm install; npm run build; php -S localhost:8765 -t _site
 | 9 | [Plantillas de terceros y mantenimiento](curso-2-modificar-plantilla/09-plantillas-de-terceros-y-mantenimiento.md) | Inspección, frameworks, revisar overrides tras actualizar |
 | 10 | [Proyecto final](curso-2-modificar-plantilla/10-proyecto-final.md) | Rediseño completo sin tocar el núcleo |
 
+### Curso 3 · PHP para plantillas
+
+| # | Lección | Aprendes |
+|---|---|---|
+| 0 | [Preparar PHP para practicar](curso-3-php-para-plantillas/00-preparar-php.md) | PHP de XAMPP en la consola, `php -l`, ver los errores de Joomla |
+| 1 | [PHP dentro del HTML](curso-3-php-para-plantillas/01-php-dentro-del-html.md) | `<?php ?>`, `echo`, sintaxis alternativa, `_JEXEC` |
+| 2 | [Variables, tipos y arrays](curso-3-php-para-plantillas/02-variables-tipos-y-arrays.md) | Casts de parámetros, `??`, las clases del `<body>` línea a línea |
+| 3 | [Condiciones y bucles](curso-3-php-para-plantillas/03-condiciones-y-bucles.md) | `===`, `if`, `match`, `foreach`, listas vacías |
+| 4 | [Funciones y closures](curso-3-php-para-plantillas/04-funciones-y-closures.md) | Funciones con tipos, "cannot redeclare", closures y `fn` |
+| 5 | [Clases, objetos y namespaces](curso-3-php-para-plantillas/05-clases-objetos-y-namespaces.md) | `$this`, `->`, `::`, `use`, `?->`, leer la API |
+| 6 | [El contexto de la página](curso-3-php-para-plantillas/06-el-contexto-de-la-pagina.md) | Aplicación, URL, menú activo, portada, usuario, idioma |
+| 7 | [Seguridad: escapar y filtrar](curso-3-php-para-plantillas/07-seguridad-escapar-y-filtrar.md) | XSS, `htmlspecialchars`, `Text::_/sprintf/plural`, `Route::_` |
+| 8 | [El Web Asset Manager desde PHP](curso-3-php-para-plantillas/08-assets-desde-php.md) | CSS por página, variables CSS, datos y textos para JS |
+| 9 | [PHP en los overrides](curso-3-php-para-plantillas/09-php-en-los-overrides.md) | Datos de componente, módulo y layout; campos personalizados |
+| 10 | [Proyecto final](curso-3-php-para-plantillas/10-proyecto-final.md) | Clase de utilidades, tiempo de lectura, `miplantilla` 1.2.0 |
+
 ## Código de ejemplo
 
 ```
 codigo/
-├── miplantilla/          ← plantilla completa del curso 1 (instalable)
+├── miplantilla/          ← plantilla completa del curso 1, ampliada en el curso 3 (instalable)
 ├── cassiopeia_mihija/    ← plantilla hija de Cassiopeia del curso 2 (instalable)
+├── php/                  ← scripts de práctica del curso 3 (se ejecutan sin Joomla)
 ├── empaquetar.ps1        ← crea los ZIP en codigo/dist/
 └── dist/                 ← ZIP listos para Sistema → Instalar → Extensiones
 ```
@@ -63,7 +80,8 @@ cd codigo; .\empaquetar.ps1
 
 - ✅ Todo el PHP pasa `php -l` (sintaxis), el XML y el JSON son válidos, y los ZIP tienen `templateDetails.xml` en la raíz.
 - ✅ **Probado en Joomla 6.2.2** (XAMPP, PHP 8.5): las dos plantillas se instalan desde ZIP. La portada, `tmpl=component` y el 404 se ven con su diseño, sin errores de PHP. El CSS, el JS y el color del panel se cargan con el Web Asset Manager.
-- ⏳ Sin probar todavía: la página fuera de línea, el override de `mod_login` con un usuario conectado y los parámetros guardados desde el panel. Son ejercicios de las lecciones.
+- ✅ Curso 3: los seis scripts de `codigo/php/` se ejecutan con PHP 8.5. `miplantilla` 1.2.0 se instala en Joomla 6.2.2. En la portada el `<body>` lleva `es-portada` y en otro artículo no. El tiempo de lectura se pinta sin avisos de PHP.
+- ⏳ Sin probar todavía: el subtítulo desde un campo personalizado real (el Joomla de pruebas no tiene campos), la página fuera de línea, el override de `mod_login` con un usuario conectado y los parámetros guardados desde el panel. Son ejercicios de las lecciones.
 - ℹ️ El override de `mod_login` parte del original de Joomla 6.2. En tu sitio, genéralo siempre con *Crear modificaciones* y añade solo los bloques marcados.
 - ⚠️ Los nombres exactos de algunas opciones del panel y de Cassiopeia Extended pueden variar entre versiones menores de Joomla 6.
 

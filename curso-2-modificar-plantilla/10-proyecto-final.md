@@ -37,4 +37,4 @@
 - [ ] Funciona en móvil y con teclado.
 - [ ] `CAMBIOS.md` completo.
 
-🎉 Has terminado los dos cursos. Vuelve al [índice](../README.md).
+🎉 Has terminado el curso 2. Si quieres entender a fondo el PHP de las plantillas y los overrides, sigue con el [Curso 3 · PHP para plantillas](../curso-3-php-para-plantillas/00-preparar-php.md).

@@ -99,6 +99,19 @@ h1, h2, h3, h4 {
     margin: 0;
 }
 
+/* Añadidos del override de artículo (html/com_content/article/default.php) */
+.articulo__subtitulo {
+    margin: -.25rem 0 var(--mp-espacio);
+    font-size: 1.15rem;
+    color: var(--mp-color-suave);
+}
+
+.articulo__lectura {
+    margin: 0 0 var(--mp-espacio);
+    font-size: .9rem;
+    color: var(--mp-color-suave);
+}
+
 /* Enlace de accesibilidad: invisible hasta que recibe el foco con el teclado */
 .saltar-contenido {
     position: absolute;
