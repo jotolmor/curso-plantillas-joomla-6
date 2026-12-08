@@ -1,0 +1,300 @@
+/* ==========================================================================
+   miplantilla — estilos principales
+   Se carga desde joomla.asset.json  ->  asset "template.miplantilla" (style)
+   Ruta en el sitio: /media/templates/site/miplantilla/css/template.css
+   ========================================================================== */
+
+/* --- 1. Variables (el color primario lo sobrescribe el parámetro del panel) --- */
+:root {
+    --mp-color-primario: #1f6feb;
+    --mp-color-texto: #1d2433;
+    --mp-color-suave: #5b6475;
+    --mp-color-fondo: #ffffff;
+    --mp-color-fondo-alt: #f4f6fa;
+    --mp-color-borde: #dde2ea;
+    --mp-fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mp-ancho: 1160px;
+    --mp-radio: 8px;
+    --mp-espacio: 1.5rem;
+}
+
+/* --- 2. Base --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--mp-fuente);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--mp-color-texto);
+    background: var(--mp-color-fondo);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--mp-color-primario);
+}
+
+a:hover,
+a:focus {
+    text-decoration-thickness: 2px;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.25;
+    margin: 0 0 .75em;
+}
+
+.contenedor {
+    width: min(100% - 2rem, var(--mp-ancho));
+    margin-inline: auto;
+}
+
+/* Texto solo para lectores de pantalla. Joomla usa esta clase de Bootstrap en
+   muchas vistas del núcleo (p. ej. "Artículo anterior: …" en la paginación);
+   como no cargamos Bootstrap, la definimos nosotros. */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Bloque de información del artículo (autor, fecha, visitas…) */
+.article-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin: 0 0 var(--mp-espacio);
+    font-size: .9rem;
+    color: var(--mp-color-suave);
+}
+
+.article-info dd {
+    margin: 0;
+}
+
+/* Enlace de accesibilidad: invisible hasta que recibe el foco con el teclado */
+.saltar-contenido {
+    position: absolute;
+    left: -9999px;
+}
+
+.saltar-contenido:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    padding: .5rem 1rem;
+    background: var(--mp-color-fondo);
+    border: 2px solid var(--mp-color-primario);
+}
+
+/* --- 3. Cabecera --- */
+.cabecera {
+    background: var(--mp-color-fondo);
+    border-bottom: 1px solid var(--mp-color-borde);
+}
+
+.cabecera--fija {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.cabecera__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mp-espacio);
+    min-height: 4.5rem;
+    flex-wrap: wrap;
+}
+
+.cabecera__marca {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--mp-color-texto);
+    text-decoration: none;
+}
+
+.cabecera__logo {
+    display: block;
+    max-height: 3rem;
+    width: auto;
+}
+
+/* Menú: estilos para la salida estándar del módulo mod_menu (ul.mod-menu) */
+.cabecera__menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cabecera__menu a {
+    display: block;
+    padding: .5rem .85rem;
+    border-radius: var(--mp-radio);
+    color: var(--mp-color-texto);
+    text-decoration: none;
+}
+
+.cabecera__menu a:hover,
+.cabecera__menu .current > a,
+.cabecera__menu .active > a {
+    background: var(--mp-color-fondo-alt);
+    color: var(--mp-color-primario);
+}
+
+.cabecera__boton-menu {
+    display: none;
+    padding: .5rem .9rem;
+    border: 1px solid var(--mp-color-borde);
+    border-radius: var(--mp-radio);
+    background: var(--mp-color-fondo);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* --- 4. Banner --- */
+.banner {
+    background: var(--mp-color-fondo-alt);
+    padding-block: calc(var(--mp-espacio) * 2);
+}
+
+/* --- 5. Cuerpo: una columna, o dos si hay módulos en sidebar-right --- */
+.cuerpo {
+    display: grid;
+    gap: calc(var(--mp-espacio) * 1.5);
+    padding-block: calc(var(--mp-espacio) * 2);
+}
+
+.cuerpo--con-lateral {
+    grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+/* --- 6. Module chrome "caja" (html/layouts/chromes/caja.php) --- */
+.caja {
+    margin-bottom: var(--mp-espacio);
+    padding: var(--mp-espacio);
+    background: var(--mp-color-fondo-alt);
+    border: 1px solid var(--mp-color-borde);
+    border-radius: var(--mp-radio);
+}
+
+.caja__titulo {
+    font-size: 1.1rem;
+    margin-bottom: .75rem;
+}
+
+.caja__contenido > :last-child {
+    margin-bottom: 0;
+}
+
+/* --- 7. Mensajes del sistema (<jdoc:include type="message" />) --- */
+joomla-alert {
+    display: block;
+    margin-bottom: var(--mp-espacio);
+    padding: 1rem;
+    border-radius: var(--mp-radio);
+    border: 1px solid var(--mp-color-borde);
+}
+
+/* --- 8. Pie --- */
+.pie {
+    background: var(--mp-color-texto);
+    color: #e7eaf0;
+    padding-block: calc(var(--mp-espacio) * 2);
+}
+
+.pie a {
+    color: #ffffff;
+}
+
+.pie__copy {
+    margin: 0;
+    font-size: .9rem;
+    color: #b9c0cc;
+}
+
+/* --- 9. Botones y páginas especiales --- */
+.boton,
+.btn {
+    display: inline-block;
+    padding: .6rem 1.1rem;
+    border: 0;
+    border-radius: var(--mp-radio);
+    background: var(--mp-color-primario);
+    color: #ffffff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.error,
+.offline {
+    max-width: 32rem;
+    padding-block: 15vh;
+    text-align: center;
+}
+
+.error__codigo {
+    font-size: 5rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--mp-color-primario);
+}
+
+.offline__formulario {
+    display: grid;
+    gap: .5rem;
+    text-align: left;
+    margin-top: var(--mp-espacio);
+}
+
+.offline__formulario input {
+    padding: .6rem;
+    border: 1px solid var(--mp-color-borde);
+    border-radius: var(--mp-radio);
+    font: inherit;
+}
+
+/* --- 10. Móvil --- */
+@media (max-width: 800px) {
+    .cuerpo--con-lateral {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecera__boton-menu {
+        display: inline-block;
+    }
+
+    .cabecera__menu {
+        display: none;
+        width: 100%;
+        padding-bottom: 1rem;
+    }
+
+    .cabecera__menu.is-abierto {
+        display: block;
+    }
+
+    .cabecera__menu ul {
+        flex-direction: column;
+    }
+}

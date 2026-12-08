@@ -1,0 +1,14 @@
+{
+  "name": "curso-plantillas-joomla-6",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web del curso de plantillas Joomla 6",
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "marked": "^15.0.0"
+  }
+}

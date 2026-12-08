@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plantilla HIJA de Cassiopeia.
+  La clave es <parent>cassiopeia</parent>: todo lo que no esté en esta carpeta
+  se hereda de Cassiopeia, y las actualizaciones de Joomla no tocan nada de aquí.
+
+  Lo normal es crearla desde el panel (botón "Crear plantilla hija").
+  Este archivo es un ejemplo de referencia que también se puede instalar como ZIP.
+-->
+<extension type="template" client="site" method="upgrade">
+    <name>cassiopeia_mihija</name>
+    <version>1.0.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Tu nombre</author>
+    <copyright>(C) 2026 Tu nombre</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>Plantilla hija de Cassiopeia creada en el curso.</description>
+
+    <parent>cassiopeia</parent>
+
+    <files>
+        <filename>templateDetails.xml</filename>
+        <folder>html</folder>
+    </files>
+
+    <media destination="templates/site/cassiopeia_mihija" folder="media">
+        <folder>css</folder>
+    </media>
+</extension>

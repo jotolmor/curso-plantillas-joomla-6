@@ -1,0 +1,51 @@
+/* ==========================================================================
+   user.css de la plantilla hija
+   Cassiopeia lo carga automáticamente DESPUÉS de su propio CSS si existe en:
+   /media/templates/site/cassiopeia_mihija/css/user.css
+   ========================================================================== */
+
+/* 1. Cambiar colores y tipografía usando las variables CSS de Cassiopeia */
+:root {
+    --cassiopeia-color-primary: #0b3d2e;
+    --cassiopeia-color-link: #0f7a55;
+    --cassiopeia-color-hover: #0b5e42;
+    --cassiopeia-font-family-body: "Segoe UI", Roboto, system-ui, sans-serif;
+    --cassiopeia-font-family-headings: Georgia, "Times New Roman", serif;
+}
+
+/* 2. Ajustes concretos */
+.header {
+    background-image: none;
+    background-color: var(--cassiopeia-color-primary);
+}
+
+.card {
+    border-radius: 12px;
+}
+
+/* 3. Estilos para el module chrome "destacado" (html/layouts/chromes/destacado.php) */
+.destacado {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    border-left: 6px solid var(--cassiopeia-color-link);
+    background: #eef7f2;
+    border-radius: 8px;
+}
+
+.destacado__titulo {
+    margin-top: 0;
+}
+
+/* 4. Estilos para el layout alternativo de mod_custom (html/mod_custom/aviso.php) */
+.mod-custom-aviso {
+    padding: 1rem 1.25rem;
+    border: 2px dashed var(--cassiopeia-color-link);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* 5. Estilos para el override de mod_login */
+.mod-login-logout__expira {
+    font-size: .9rem;
+    opacity: .8;
+}

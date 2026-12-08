@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+    "name": "miplantilla",
+    "version": "1.0.0",
+    "description": "Assets (CSS y JS) de la plantilla miplantilla",
+    "license": "GPL-2.0-or-later",
+    "assets": [
+        {
+            "name": "template.miplantilla",
+            "type": "style",
+            "uri": "template.css"
+        },
+        {
+            "name": "template.miplantilla.user",
+            "type": "style",
+            "uri": "user.css",
+            "weight": 500,
+            "dependencies": [
+                "template.miplantilla"
+            ]
+        },
+        {
+            "name": "template.miplantilla",
+            "type": "script",
+            "uri": "template.js",
+            "attributes": {
+                "defer": true
+            }
+        },
+        {
+            "name": "template.miplantilla",
+            "type": "preset",
+            "dependencies": [
+                "template.miplantilla#style",
+                "template.miplantilla.user#style",
+                "template.miplantilla#script"
+            ]
+        }
+    ]
+}
