@@ -62,8 +62,21 @@ $bodyClasses = implode(' ', array_filter([
     $pageclass,
 ]));
 
-// --- 3. ¿Hay módulos en la barra lateral? Así decidimos el diseño de columnas ---
-$hasSidebar = $this->countModules('sidebar-right') > 0;
+// --- 3. Columnas: contamos módulos para decidir el diseño (mobile-first, ver template.css) ---
+
+// 3a. Main + barras laterales: 1, 2 o 3 columnas según el ancho y las barras que tengan módulos.
+$hasLeft  = $this->countModules('sidebar-left') > 0;
+$hasRight = $this->countModules('sidebar-right') > 0;
+
+$cuerpoClasses = 'contenedor cuerpo'
+    . ($hasLeft ? ' cuerpo--izq' : '')
+    . ($hasRight ? ' cuerpo--der' : '');
+
+// 3b. Rejillas de módulos: cuántos módulos hay (máx. 4) → clase rejilla--N.
+//     El CSS decide cuántas columnas caben: 1 en móvil, 2 en tablet, hasta N si hay sitio.
+$rejilla = function (string $position): int {
+    return min($this->countModules($position), 4);
+};
 
 // --- 4. Cargar CSS y JS con el Web Asset Manager (definidos en joomla.asset.json) ---
 $wa->usePreset('template.miplantilla');
@@ -108,18 +121,48 @@ if (preg_match('/^#[0-9a-fA-F]{3,8}$/', $primaryColor)) {
         </div>
     <?php endif; ?>
 
-    <div class="contenedor cuerpo<?php echo $hasSidebar ? ' cuerpo--con-lateral' : ''; ?>">
+    <?php if ($n = $rejilla('bloques')) : ?>
+        <!-- Franja a todo el ancho: 1 → 2 → 3 → 4 columnas según el dispositivo -->
+        <div class="contenedor rejilla-zona">
+            <div class="rejilla rejilla--<?php echo $n; ?>">
+                <jdoc:include type="modules" name="bloques" style="caja" />
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!--
+        Orden en el HTML = orden en el móvil: primero el contenido, luego las barras.
+        En pantallas grandes el CSS las recoloca a los lados (grid-template-areas).
+    -->
+    <div class="<?php echo $cuerpoClasses; ?>">
         <main id="contenido" class="principal">
             <jdoc:include type="modules" name="breadcrumbs" style="none" />
-            <jdoc:include type="modules" name="main-top" style="caja" />
+
+            <?php if ($n = $rejilla('main-top')) : ?>
+                <div class="rejilla rejilla--<?php echo $n; ?>">
+                    <jdoc:include type="modules" name="main-top" style="caja" />
+                </div>
+            <?php endif; ?>
+
             <jdoc:include type="message" />
             <jdoc:include type="component" />
-            <jdoc:include type="modules" name="main-bottom" style="caja" />
+
+            <?php if ($n = $rejilla('main-bottom')) : ?>
+                <div class="rejilla rejilla--<?php echo $n; ?>">
+                    <jdoc:include type="modules" name="main-bottom" style="caja" />
+                </div>
+            <?php endif; ?>
         </main>
 
-        <?php if ($hasSidebar) : ?>
-            <aside class="lateral">
+        <?php if ($hasRight) : ?>
+            <aside class="lateral lateral--der">
                 <jdoc:include type="modules" name="sidebar-right" style="caja" />
+            </aside>
+        <?php endif; ?>
+
+        <?php if ($hasLeft) : ?>
+            <aside class="lateral lateral--izq">
+                <jdoc:include type="modules" name="sidebar-left" style="caja" />
             </aside>
         <?php endif; ?>
     </div>

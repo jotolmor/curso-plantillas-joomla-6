@@ -1,4 +1,4 @@
-# Lección 9 · Proyecto final: tu propia plantilla
+# Lección 10 · Proyecto final: tu propia plantilla
 
 **Objetivo:** crear una plantilla nueva desde cero, sin copiar `miplantilla`, usando todo lo aprendido.
 

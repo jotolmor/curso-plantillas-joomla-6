@@ -22,10 +22,11 @@ npm install; npm run build; php -S localhost:8765 -t _site
 | 3 | [index.php y jdoc](curso-1-crear-plantilla/03-index-php-y-jdoc.md) | Esqueleto HTML, `countModules`, instalar con *Descubrir* |
 | 4 | [CSS y JS con el Web Asset Manager](curso-1-crear-plantilla/04-css-js-web-asset-manager.md) | `joomla.asset.json`, presets, `user.css` |
 | 5 | [Posiciones y module chrome](curso-1-crear-plantilla/05-posiciones-y-module-chrome.md) | Chromes propios, montar la portada con módulos |
-| 6 | [Parámetros de la plantilla](curso-1-crear-plantilla/06-parametros-de-plantilla.md) | Logo, color, opciones; estilos por página |
-| 7 | [Páginas especiales e idiomas](curso-1-crear-plantilla/07-paginas-especiales-e-idiomas.md) | `error.php`, `offline.php`, `component.php`, `.ini` |
-| 8 | [Empaquetar, instalar y depurar](curso-1-crear-plantilla/08-empaquetar-instalar-depurar.md) | ZIP, actualizaciones, errores típicos |
-| 9 | [Proyecto final](curso-1-crear-plantilla/09-proyecto-final.md) | Tu propia plantilla con rúbrica |
+| 6 | [Diseño responsive mobile-first](curso-1-crear-plantilla/06-responsive-mobile-first.md) | 1, 2, 3 o 4 columnas según el dispositivo: página y rejillas del main |
+| 7 | [Parámetros de la plantilla](curso-1-crear-plantilla/07-parametros-de-plantilla.md) | Logo, color, opciones; estilos por página |
+| 8 | [Páginas especiales e idiomas](curso-1-crear-plantilla/08-paginas-especiales-e-idiomas.md) | `error.php`, `offline.php`, `component.php`, `.ini` |
+| 9 | [Empaquetar, instalar y depurar](curso-1-crear-plantilla/09-empaquetar-instalar-depurar.md) | ZIP, actualizaciones, errores típicos |
+| 10 | [Proyecto final](curso-1-crear-plantilla/10-proyecto-final.md) | Tu propia plantilla con rúbrica |
 
 ### Curso 2 · Modificar cualquier plantilla
 

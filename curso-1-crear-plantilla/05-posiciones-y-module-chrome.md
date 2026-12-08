@@ -11,23 +11,26 @@ Una posición existe cuando:
 1. está declarada en `templateDetails.xml` (para que salga en el desplegable), **y**
 2. hay un `<jdoc:include type="modules" name="…" />` en `index.php` (para que se pinte).
 
-Nuestra plantilla tiene este mapa:
+Nuestra plantilla tiene este mapa (visto en un portátil grande; en la lección 6 veremos cómo se recoloca en móvil y tablet):
 
 ```
-┌──────────────────────── header ────────────────────────┐
-│ marca / logo                                   [menu]  │
-└────────────────────────────────────────────────────────┘
-┌──────────────────────── banner ────────────────────────┐
-└────────────────────────────────────────────────────────┘
-┌──────────── main ──────────────┐ ┌── sidebar-right ──┐
-│ breadcrumbs                    │ │                   │
-│ main-top                       │ │                   │
-│ (mensajes)                     │ │                   │
-│ COMPONENTE                     │ │                   │
-│ main-bottom                    │ │                   │
-└────────────────────────────────┘ └───────────────────┘
-┌──────────────────────── footer ────────────────────────┐
-└────────────────────────────────────────────────────────┘
+┌──────────────────────────── header ────────────────────────────┐
+│ marca / logo                                          [menu]   │
+└────────────────────────────────────────────────────────────────┘
+┌──────────────────────────── banner ────────────────────────────┐
+└────────────────────────────────────────────────────────────────┘
+┌──────────────────────────── bloques ───────────────────────────┐
+│  [módulo]   [módulo]   [módulo]   [módulo]   ← de 1 a 4 columnas│
+└────────────────────────────────────────────────────────────────┘
+┌ sidebar-left ┐ ┌──────────── main ────────────┐ ┌ sidebar-right ┐
+│              │ │ breadcrumbs                  │ │               │
+│              │ │ main-top     (1 a 4 col.)    │ │               │
+│              │ │ (mensajes)                   │ │               │
+│              │ │ COMPONENTE                   │ │               │
+│              │ │ main-bottom  (1 a 4 col.)    │ │               │
+└──────────────┘ └──────────────────────────────┘ └───────────────┘
+┌──────────────────────────── footer ────────────────────────────┐
+└────────────────────────────────────────────────────────────────┘
 ```
 
 Consejo de nombres: usa nombres que describan **el lugar** (`sidebar-right`, `footer`), no el contenido (`noticias`), porque el contenido cambia y la posición no.
@@ -89,4 +92,4 @@ La **asignación de menú** del módulo (pestaña *Asignación de menú*) decide
 2. Úsalo en la posición `footer`.
 3. Monta la portada con la tabla de arriba y comprueba con `?tp=1` dónde cae cada cosa.
 
-➡️ Siguiente: [06 · Parámetros de la plantilla](06-parametros-de-plantilla.md)
+➡️ Siguiente: [06 · Diseño responsive mobile-first](06-responsive-mobile-first.md)

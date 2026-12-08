@@ -49,3 +49,35 @@
     font-size: .9rem;
     opacity: .8;
 }
+
+/* 6. Paso intermedio de 2 columnas para tablets (mobile-first sobre Cassiopeia)
+      Cassiopeia pone top-a/top-b/bottom-a/bottom-b y el blog en 1 columna hasta 992px
+      y luego salta a todas de golpe. Entre 576px y 991px los ponemos en 2. */
+@media (width >= 576px) and (width < 992px) {
+    .container-top-a,
+    .container-top-b,
+    .container-bottom-a,
+    .container-bottom-b {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .container-top-a > *,
+    .container-top-b > *,
+    .container-bottom-a > *,
+    .container-bottom-b > * {
+        flex: 1 1 calc(50% - .5em);
+    }
+
+    .blog-items.columns-2,
+    .blog-items.columns-3,
+    .blog-items.columns-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .blog-items.masonry-2,
+    .blog-items.masonry-3,
+    .blog-items.masonry-4 {
+        column-count: 2;
+    }
+}

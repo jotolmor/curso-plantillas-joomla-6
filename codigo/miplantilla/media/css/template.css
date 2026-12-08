@@ -2,6 +2,17 @@
    miplantilla — estilos principales
    Se carga desde joomla.asset.json  ->  asset "template.miplantilla" (style)
    Ruta en el sitio: /media/templates/site/miplantilla/css/template.css
+
+   MOBILE-FIRST: todo lo que está fuera de un @media es para el MÓVIL.
+   Cada tamaño mayor AÑADE cambios con @media (min-width: …) o @container.
+
+   Puntos de corte de la página (media queries):
+     48em  =  768px  → tablet
+     64em  = 1024px  → portátil
+   Puntos de corte de las rejillas (container queries, ancho del CONTENEDOR):
+     26rem =  416px  → 2 columnas
+     44rem =  704px  → 3 columnas
+     56rem =  896px  → 4 columnas
    ========================================================================== */
 
 /* --- 1. Variables (el color primario lo sobrescribe el parámetro del panel) --- */
@@ -13,9 +24,10 @@
     --mp-color-fondo-alt: #f4f6fa;
     --mp-color-borde: #dde2ea;
     --mp-fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mp-ancho: 1160px;
+    --mp-ancho: 1280px;
     --mp-radio: 8px;
     --mp-espacio: 1.5rem;
+    --mp-lateral: 15rem;   /* ancho de cada barra lateral en pantallas grandes */
 }
 
 /* --- 2. Base --- */
@@ -102,7 +114,7 @@ h1, h2, h3, h4 {
     border: 2px solid var(--mp-color-primario);
 }
 
-/* --- 3. Cabecera --- */
+/* --- 3. Cabecera (móvil: menú plegado detrás de un botón) --- */
 .cabecera {
     background: var(--mp-color-fondo);
     border-bottom: 1px solid var(--mp-color-borde);
@@ -118,13 +130,13 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--mp-espacio);
-    min-height: 4.5rem;
+    gap: .75rem var(--mp-espacio);
+    min-height: 4rem;
     flex-wrap: wrap;
 }
 
 .cabecera__marca {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--mp-color-texto);
     text-decoration: none;
@@ -136,10 +148,29 @@ h1, h2, h3, h4 {
     width: auto;
 }
 
+.cabecera__boton-menu {
+    padding: .5rem .9rem;
+    border: 1px solid var(--mp-color-borde);
+    border-radius: var(--mp-radio);
+    background: var(--mp-color-fondo);
+    font: inherit;
+    cursor: pointer;
+}
+
+.cabecera__menu {
+    display: none;
+    width: 100%;
+    padding-bottom: 1rem;
+}
+
+.cabecera__menu.is-abierto {
+    display: block;
+}
+
 /* Menú: estilos para la salida estándar del módulo mod_menu (ul.mod-menu) */
 .cabecera__menu ul {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: .25rem;
     margin: 0;
     padding: 0;
@@ -148,7 +179,7 @@ h1, h2, h3, h4 {
 
 .cabecera__menu a {
     display: block;
-    padding: .5rem .85rem;
+    padding: .6rem .85rem;
     border-radius: var(--mp-radio);
     color: var(--mp-color-texto);
     text-decoration: none;
@@ -161,34 +192,189 @@ h1, h2, h3, h4 {
     color: var(--mp-color-primario);
 }
 
-.cabecera__boton-menu {
-    display: none;
-    padding: .5rem .9rem;
-    border: 1px solid var(--mp-color-borde);
-    border-radius: var(--mp-radio);
-    background: var(--mp-color-fondo);
-    font: inherit;
-    cursor: pointer;
-}
-
 /* --- 4. Banner --- */
 .banner {
     background: var(--mp-color-fondo-alt);
-    padding-block: calc(var(--mp-espacio) * 2);
+    padding-block: calc(var(--mp-espacio) * 1.5);
 }
 
-/* --- 5. Cuerpo: una columna, o dos si hay módulos en sidebar-right --- */
+/* --- 5. NIVEL 1 · La página: main + barras laterales (media queries) ---
+
+   Móvil   (base)   1 columna, en el orden del HTML: main → derecha → izquierda
+   Tablet  (48em)   2 columnas: main + UNA columna lateral (si hay dos barras, apiladas)
+   Portátil (64em)  3 columnas: izquierda | main | derecha (si hay dos barras)
+*/
 .cuerpo {
     display: grid;
-    gap: calc(var(--mp-espacio) * 1.5);
-    padding-block: calc(var(--mp-espacio) * 2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mp-espacio);
+    padding-block: var(--mp-espacio) calc(var(--mp-espacio) * 2);
 }
 
-.cuerpo--con-lateral {
-    grid-template-columns: minmax(0, 1fr) 300px;
+.principal { grid-area: main; }
+.lateral--der { grid-area: der; }
+.lateral--izq { grid-area: izq; }
+
+/* En móvil no damos áreas: se respeta el orden del HTML. */
+.cuerpo:not(.cuerpo--izq):not(.cuerpo--der) { grid-template-areas: "main"; }
+.cuerpo--der:not(.cuerpo--izq)              { grid-template-areas: "main" "der"; }
+.cuerpo--izq:not(.cuerpo--der)              { grid-template-areas: "main" "izq"; }
+.cuerpo--izq.cuerpo--der                    { grid-template-areas: "main" "der" "izq"; }
+
+@media (min-width: 48em) {
+    .cuerpo {
+        gap: calc(var(--mp-espacio) * 1.5);
+        padding-block: calc(var(--mp-espacio) * 2);
+    }
+
+    /* Solo barra derecha: main | der */
+    .cuerpo--der:not(.cuerpo--izq) {
+        grid-template-columns: minmax(0, 1fr) var(--mp-lateral);
+        grid-template-areas: "main der";
+    }
+
+    /* Solo barra izquierda: izq | main */
+    .cuerpo--izq:not(.cuerpo--der) {
+        grid-template-columns: var(--mp-lateral) minmax(0, 1fr);
+        grid-template-areas: "izq main";
+    }
+
+    /* Las dos: todavía no caben 3 columnas → las dos barras apiladas a la derecha */
+    .cuerpo--izq.cuerpo--der {
+        grid-template-columns: minmax(0, 1fr) var(--mp-lateral);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "main der"
+            "main izq";
+    }
 }
 
-/* --- 6. Module chrome "caja" (html/layouts/chromes/caja.php) --- */
+@media (min-width: 64em) {
+    /* Las dos: ahora sí, 3 columnas */
+    .cuerpo--izq.cuerpo--der {
+        grid-template-columns: var(--mp-lateral) minmax(0, 1fr) var(--mp-lateral);
+        grid-template-rows: auto;
+        grid-template-areas: "izq main der";
+    }
+}
+
+/* --- 6. NIVEL 2 · Rejillas de módulos y del blog (container queries) ---
+
+   Una rejilla no mira el ancho de la PANTALLA sino el de su CONTENEDOR.
+   Así la misma rejilla da 4 columnas a todo el ancho y 2 dentro del main
+   cuando hay barras laterales, sin escribir reglas distintas.
+
+   index.php pone rejilla--N, con N = número de módulos (máx. 4):
+     contenedor  < 26rem  → 1 columna
+     contenedor >= 26rem  → 2 columnas
+     contenedor >= 44rem  → 3 columnas (si N es 3)
+     contenedor >= 56rem  → 4 columnas (si N es 4); con 3 se quedan 3
+*/
+.rejilla-zona,
+.principal {
+    container-type: inline-size;
+}
+
+.rejilla-zona {
+    padding-top: var(--mp-espacio);
+}
+
+.rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mp-espacio);
+    margin-bottom: var(--mp-espacio);
+}
+
+.rejilla > .caja {
+    margin: 0;
+}
+
+@container (min-width: 26rem) {
+    .rejilla--2,
+    .rejilla--3,
+    .rejilla--4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* 3 módulos en 2 columnas dejarían un hueco: el último ocupa toda la fila */
+    .rejilla--3 > :last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@container (min-width: 44rem) {
+    .rejilla--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rejilla--3 > :last-child {
+        grid-column: auto;
+    }
+}
+
+@container (min-width: 56rem) {
+    .rejilla--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Blog de Joomla: opción de la categoría "Columnas" → .blog-items.columns-N
+   (o .masonry-N si el orden es "hacia abajo"). Mismo patrón mobile-first. */
+.blog-items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mp-espacio);
+    margin-bottom: var(--mp-espacio);
+}
+
+.blog-items[class*="masonry-"] {
+    display: block;
+    column-gap: var(--mp-espacio);
+}
+
+.blog-items[class*="masonry-"] .blog-item {
+    break-inside: avoid;
+    margin-bottom: var(--mp-espacio);
+}
+
+@container (min-width: 26rem) {
+    .blog-items.columns-2,
+    .blog-items.columns-3,
+    .blog-items.columns-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .blog-items.masonry-2,
+    .blog-items.masonry-3,
+    .blog-items.masonry-4 {
+        column-count: 2;
+    }
+}
+
+@container (min-width: 44rem) {
+    .blog-items.columns-3,
+    .blog-items.columns-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .blog-items.masonry-3,
+    .blog-items.masonry-4 {
+        column-count: 3;
+    }
+}
+
+@container (min-width: 56rem) {
+    .blog-items.columns-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .blog-items.masonry-4 {
+        column-count: 4;
+    }
+}
+
+/* --- 7. Module chrome "caja" (html/layouts/chromes/caja.php) --- */
 .caja {
     margin-bottom: var(--mp-espacio);
     padding: var(--mp-espacio);
@@ -206,7 +392,7 @@ h1, h2, h3, h4 {
     margin-bottom: 0;
 }
 
-/* --- 7. Mensajes del sistema (<jdoc:include type="message" />) --- */
+/* --- 8. Mensajes del sistema (<jdoc:include type="message" />) --- */
 joomla-alert {
     display: block;
     margin-bottom: var(--mp-espacio);
@@ -215,7 +401,7 @@ joomla-alert {
     border: 1px solid var(--mp-color-borde);
 }
 
-/* --- 8. Pie --- */
+/* --- 9. Pie --- */
 .pie {
     background: var(--mp-color-texto);
     color: #e7eaf0;
@@ -232,7 +418,7 @@ joomla-alert {
     color: #b9c0cc;
 }
 
-/* --- 9. Botones y páginas especiales --- */
+/* --- 10. Botones y páginas especiales --- */
 .boton,
 .btn {
     display: inline-block;
@@ -274,27 +460,37 @@ joomla-alert {
     font: inherit;
 }
 
-/* --- 10. Móvil --- */
-@media (max-width: 800px) {
-    .cuerpo--con-lateral {
-        grid-template-columns: 1fr;
+/* --- 11. Tablet en adelante: menú siempre visible en línea --- */
+@media (min-width: 48em) {
+    .cabecera__fila {
+        min-height: 4.5rem;
+        flex-wrap: nowrap;
+    }
+
+    .cabecera__marca {
+        font-size: 1.35rem;
     }
 
     .cabecera__boton-menu {
-        display: inline-block;
+        display: none;
     }
 
     .cabecera__menu {
-        display: none;
-        width: 100%;
-        padding-bottom: 1rem;
-    }
-
-    .cabecera__menu.is-abierto {
         display: block;
+        width: auto;
+        padding-bottom: 0;
     }
 
     .cabecera__menu ul {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .cabecera__menu a {
+        padding: .5rem .85rem;
+    }
+
+    .banner {
+        padding-block: calc(var(--mp-espacio) * 2);
     }
 }

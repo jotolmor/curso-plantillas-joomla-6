@@ -95,12 +95,12 @@ TPL_MIPLANTILLA_POSITION_SIDEBAR-RIGHT="Lateral derecho"
 </config>
 ```
 
-Cada `<field>` se convierte en un control en **Sistema → Estilos de plantillas del sitio → miplantilla**. Los tipos más útiles para plantillas: `text`, `color`, `media` (imagen), `radio` (sí/no), `list` (desplegable), `number`. En la lección 6 los leeremos desde PHP.
+Cada `<field>` se convierte en un control en **Sistema → Estilos de plantillas del sitio → miplantilla**. Los tipos más útiles para plantillas: `text`, `color`, `media` (imagen), `radio` (sí/no), `list` (desplegable), `number`. En la lección 7 los leeremos desde PHP.
 
 ## Ejercicio
 
 1. Añade una posición nueva `top-bar` al XML y su texto en los dos `.sys.ini`.
 2. Añade un parámetro `list` llamado `containerWidth` con las opciones `1160px` y `1400px`.
-   (Lo usarás en la lección 6.)
+   (Lo usarás en la lección 7.)
 
 ➡️ Siguiente: [03 · index.php y las etiquetas jdoc](03-index-php-y-jdoc.md)

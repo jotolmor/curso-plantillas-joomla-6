@@ -1,4 +1,4 @@
-# Lección 8 · Empaquetar, instalar y depurar
+# Lección 9 · Empaquetar, instalar y depurar
 
 **Objetivo:** convertir tu carpeta en un ZIP que se instale en cualquier Joomla 6.
 
@@ -51,4 +51,4 @@ Get-ChildItem codigo -Recurse -Filter *.php | ForEach-Object { php -l $_.FullNam
 
 Sube la versión a `1.0.1`, cambia un color, empaqueta e instala encima. Comprueba que tus parámetros siguen ahí.
 
-➡️ Siguiente: [09 · Proyecto final](09-proyecto-final.md)
+➡️ Siguiente: [10 · Proyecto final](10-proyecto-final.md)

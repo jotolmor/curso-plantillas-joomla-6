@@ -1,4 +1,4 @@
-# Lección 6 · Parámetros de la plantilla (opciones sin tocar código)
+# Lección 7 · Parámetros de la plantilla (opciones sin tocar código)
 
 **Objetivo:** que logo, color o cabecera fija se cambien desde el panel.
 
@@ -72,4 +72,4 @@ Cada `<fieldset name="…">` es una pestaña. `advanced` es la estándar; puedes
 2. Añade un `<field type="textarea" name="footerText">` y muéstralo en el pie si no está vacío (¡escapado!).
 3. Duplica el estilo y asígnalo a una sola página con otro color.
 
-➡️ Siguiente: [07 · Páginas especiales e idiomas](07-paginas-especiales-e-idiomas.md)
+➡️ Siguiente: [08 · Páginas especiales e idiomas](08-paginas-especiales-e-idiomas.md)

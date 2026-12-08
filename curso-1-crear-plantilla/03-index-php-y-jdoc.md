@@ -48,7 +48,7 @@ Empieza con esto y comprueba que se ve **antes** de añadir nada más:
 <?php endif; ?>
 ```
 
-`countModules()` devuelve cuántos módulos hay publicados en esa posición **para la página actual**. Así el diseño pasa a una sola columna cuando no hay barra lateral. En `index.php` lo guardamos en `$hasSidebar` para usarlo también en la clase CSS del contenedor.
+`countModules()` devuelve cuántos módulos hay publicados en esa posición **para la página actual**. Así el diseño pasa a una sola columna cuando no hay barra lateral. En `index.php` lo guardamos en `$hasLeft` y `$hasRight` para poner clases en el contenedor (`cuerpo--izq`, `cuerpo--der`) y que el CSS decida cuántas columnas usar (lección 6).
 
 ## Paso 3: clases útiles en `<body>`
 

@@ -1,4 +1,4 @@
-# Lección 7 · Páginas especiales e idiomas
+# Lección 8 · Páginas especiales e idiomas
 
 **Objetivo:** que los errores, el modo mantenimiento y las ventanas emergentes también lleven tu diseño, y que la plantilla hable cualquier idioma.
 
@@ -53,4 +53,4 @@ Reglas del formato `.ini`:
 2. Pon el sitio fuera de línea, entra con tu usuario desde `offline.php` y vuelve a ponerlo en línea.
 3. Cambia el texto del botón del menú móvil solo en el `.ini` y verifica el cambio.
 
-➡️ Siguiente: [08 · Empaquetar, instalar y depurar](08-empaquetar-instalar-depurar.md)
+➡️ Siguiente: [09 · Empaquetar, instalar y depurar](09-empaquetar-instalar-depurar.md)
